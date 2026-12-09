@@ -51,6 +51,7 @@ class _HomePagesState extends State<HomePages> {
     ),
   ];
 
+//Card
   Widget _buildDestinationCard(Destination d) {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
