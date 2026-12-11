@@ -1,17 +1,8 @@
+import 'package:flutter_apps/apps/models/places_models.dart';
 import 'package:flutter_apps/apps/themes/colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-class Destination {
-  final String name;
-  final String image;
-  final double rating;
 
-  const Destination({
-    required this.name,
-    required this.image,
-    required this.rating,
-  });
-}
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -23,33 +14,7 @@ class HomePages extends StatefulWidget {
 class _HomePagesState extends State<HomePages> {
   static const String _fallbackImage = 'assets/images/Gunung.jpeg';
 
-  final List<Destination> _destinations = const [
-    Destination(
-      name: 'Bali',
-      image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800',
-      rating: 4.8,
-    ),
-    Destination(
-      name: 'Yogyakarta',
-      image: 'https://images.unsplash.com/photo-1584810359583-96fc3448beaa?w=800',
-      rating: 4.7,
-    ),
-    Destination(
-      name: 'Raja Ampat',
-      image: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?w=800',
-      rating: 4.9,
-    ),
-    Destination(
-      name: 'Labuan Bajo',
-      image: 'https://images.unsplash.com/photo-1571366343168-631c5bcca7a4?w=800',
-      rating: 4.6,
-    ),
-    Destination(
-      name: 'Danau Toba',
-      image: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800',
-      rating: 4.5,
-    ),
-  ];
+
 
 //Card
   Widget _buildDestinationCard(Destination d) {
@@ -169,8 +134,8 @@ class _HomePagesState extends State<HomePages> {
                             padding: EdgeInsets.all(20),
                             sliver: SliverList(
                                 delegate: SliverChildBuilderDelegate(
-                                    (context, index) => _buildDestinationCard(_destinations[index]),
-                                    childCount: _destinations.length,
+                                    (context, index) => _buildDestinationCard(destinations[index]),
+                                    childCount: destinations.length,
                                 ),
                             ),
                         )
