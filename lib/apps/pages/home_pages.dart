@@ -1,8 +1,7 @@
 import 'package:flutter_apps/apps/models/places_models.dart';
+import 'package:flutter_apps/apps/pages/detail_page.dart';
 import 'package:flutter_apps/apps/themes/colors.dart';
 import 'package:material_ui/material_ui.dart';
-
-
 
 class HomePages extends StatefulWidget {
   const HomePages({super.key});
@@ -13,80 +12,6 @@ class HomePages extends StatefulWidget {
 
 class _HomePagesState extends State<HomePages> {
   static const String _fallbackImage = 'assets/images/Gunung.jpeg';
-
-
-
-//Card
-  Widget _buildDestinationCard(Destination d) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          SizedBox(
-            height: 180,
-            width: double.infinity,
-            child: Image.network(
-              d.image,
-              fit: BoxFit.cover,
-              loadingBuilder: (context, child, progress) => progress == null
-                  ? child
-                  : const Center(child: CircularProgressIndicator()),
-              errorBuilder: (context, error, stack) =>
-                  Image.asset(_fallbackImage, fit: BoxFit.cover),
-            ),
-          ),
-          Positioned(
-            top: 12,
-            right: 12,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.black54,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.star_rounded, size: 16, color: Colors.amber),
-                  const SizedBox(width: 4),
-                  Text(
-                    d.rating.toStringAsFixed(1),
-                    style: TextStyle(
-                        color: kWhite,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              color: Colors.black54,
-              child: Row(
-                children: [
-                  Icon(Icons.place_rounded, color: kWhite, size: 18),
-                  const SizedBox(width: 6),
-                  Text(
-                    d.name,
-                    style: TextStyle(
-                        color: kWhite,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +59,85 @@ class _HomePagesState extends State<HomePages> {
                             padding: EdgeInsets.all(20),
                             sliver: SliverList(
                                 delegate: SliverChildBuilderDelegate(
-                                    (context, index) => _buildDestinationCard(destinations[index]),
+                                    (context, index) => InkWell(
+                                      onTap: (){
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => DetailPages(
+                                          id: destinations[index].id,
+                                          name: destinations[index].name,
+                                          location: destinations[index].location,
+                                          rating: destinations[index].rating.toStringAsFixed(1),
+                                          images: destinations[index].image,
+                                        )));
+                                      },
+                                      child: Card(
+                                          margin: const EdgeInsets.only(bottom: 12),
+                                          clipBehavior: Clip.antiAlias,
+                                          child: Stack(
+                                            children: [
+                                              SizedBox(
+                                                height: 180,
+                                                width: double.infinity,
+                                                child: Image.network(
+                                                  destinations[index].image,
+                                                  fit: BoxFit.cover,
+                                                  loadingBuilder: (context, child, progress) => progress == null
+                                                      ? child
+                                                      : const Center(child: CircularProgressIndicator()),
+                                                  errorBuilder: (context, error, stack) =>
+                                                      Image.asset(_fallbackImage, fit: BoxFit.cover),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                top: 12,
+                                                right: 12,
+                                                child: Container(
+                                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                                  decoration: BoxDecoration(
+                                                    color: Colors.black54,
+                                                    borderRadius: BorderRadius.circular(20),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisSize: MainAxisSize.min,
+                                                    children: [
+                                                      const Icon(Icons.star_rounded, size: 16, color: Colors.amber),
+                                                      const SizedBox(width: 4),
+                                                      Text(
+                                                        destinations[index].rating.toStringAsFixed(1),
+                                                        style: TextStyle(
+                                                            color: kWhite,
+                                                            fontWeight: FontWeight.w700,
+                                                            fontSize: 13),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                left: 0,
+                                                right: 0,
+                                                bottom: 0,
+                                                child: Container(
+                                                  padding: const EdgeInsets.all(12),
+                                                  color: Colors.black54,
+                                                  child: Row(
+                                                    children: [
+                                                      Icon(Icons.place_rounded, color: kWhite, size: 18),
+                                                      const SizedBox(width: 6),
+                                                      Text(
+                                                        destinations[index].name,
+                                                        style: TextStyle(
+                                                            color: kWhite,
+                                                            fontSize: 16,
+                                                            fontWeight: FontWeight.w700),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                    ),
                                     childCount: destinations.length,
                                 ),
                             ),
