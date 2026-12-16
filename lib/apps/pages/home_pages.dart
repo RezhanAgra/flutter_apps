@@ -67,6 +67,7 @@ class _HomePagesState extends State<HomePages> {
                                           location: destinations[index].location,
                                           rating: destinations[index].rating.toStringAsFixed(1),
                                           images: destinations[index].image,
+                                          deskripsi: destinations[index].description,
                                         )));
                                       },
                                       child: Card(

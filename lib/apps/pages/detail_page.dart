@@ -7,6 +7,7 @@ class DetailPages extends StatefulWidget {
   final String location;
   final String rating;
   final String images;
+  final String deskripsi;
   const DetailPages({
     super.key,
     required this.id,
@@ -14,6 +15,7 @@ class DetailPages extends StatefulWidget {
     required this.location,
     required this.rating,
     required this.images,
+    required this.deskripsi
   });
 
   @override
@@ -52,6 +54,7 @@ class _DetailPagesState extends State<DetailPages> {
             ),
             SizedBox(height: 16),
             Text("Deskripsi", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+            Text(widget.deskripsi),
           ],
         ),
       ),
