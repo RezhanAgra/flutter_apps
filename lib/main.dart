@@ -1,4 +1,4 @@
-import 'package:flutter_apps/apps/pages/home_pages.dart';
+import 'package:flutter_apps/apps/pages/menu_navbar.dart';
 import 'package:flutter_apps/apps/pages/login_page.dart';
 import 'package:material_ui/material_ui.dart'; 
 
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       title: 'Trip APP',
       theme: ThemeData(colorSchemeSeed: Colors.red, useMaterial3: true),
       routes: {
-        '/home': (context) => HomePages()
+        '/home': (context) => const MenuNavbar()
       },
       home: LoginPages()
       

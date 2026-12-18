@@ -1,4 +1,5 @@
 import 'package:flutter_apps/apps/models/places_models.dart';
+import 'package:flutter_apps/apps/models/saved_destinations.dart';
 import 'package:flutter_apps/apps/pages/detail_page.dart';
 import 'package:flutter_apps/apps/themes/colors.dart';
 import 'package:material_ui/material_ui.dart';
@@ -56,7 +57,7 @@ class _HomePagesState extends State<HomePages> {
                                 ),
                         ),
                         SliverPadding(
-                            padding: EdgeInsets.all(20),
+                            padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
                             sliver: SliverList(
                                 delegate: SliverChildBuilderDelegate(
                                     (context, index) => InkWell(
@@ -87,6 +88,23 @@ class _HomePagesState extends State<HomePages> {
                                                   errorBuilder: (context, error, stack) =>
                                                       Image.asset(_fallbackImage, fit: BoxFit.cover),
                                                 ),
+                                              ),
+                                              const Positioned.fill(
+                                                child: DecoratedBox(
+                                                  decoration: BoxDecoration(
+                                                    gradient: LinearGradient(
+                                                      begin: Alignment.topCenter,
+                                                      end: Alignment.bottomCenter,
+                                                      stops: [0.35, 1],
+                                                      colors: [Colors.transparent, Colors.black54],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              Positioned(
+                                                top: 4,
+                                                left: 4,
+                                                child: SaveButton(id: destinations[index].id, color: kWhite),
                                               ),
                                               Positioned(
                                                 top: 12,
@@ -146,18 +164,6 @@ class _HomePagesState extends State<HomePages> {
                     ],
                 )
             ),
-        bottomNavigationBar: NavigationBar(
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.explore_outlined), label: 'Jelajah'),
-            NavigationDestination(icon: Icon(Icons.favorite_outline_outlined), label: 'Tersimpan'),
-            NavigationDestination(icon: Icon(Icons.account_circle_outlined), label: 'Profil'),
-          ],
-          onDestinationSelected: (index) {
-            if(index != 0){
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Halaman Akan Segera Hadir")));
-            }
-          },
-        ),
     );
   }
 }

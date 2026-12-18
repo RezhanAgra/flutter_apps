@@ -1,3 +1,4 @@
+import 'package:flutter_apps/apps/models/saved_destinations.dart';
 import 'package:flutter_apps/apps/themes/colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,7 +27,10 @@ class _DetailPagesState extends State<DetailPages> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Deatil Destinasi")),
+      appBar: AppBar(
+        title: Text("Detail Destinasi"),
+        actions: [SaveButton(id: widget.id)],
+      ),
       body: Container(
         child: ListView(
           children: [
@@ -53,8 +57,14 @@ class _DetailPagesState extends State<DetailPages> {
               child: Text(widget.location, style: TextStyle(fontSize: 14, color: kGrey)),
             ),
             SizedBox(height: 16),
-            Text("Deskripsi", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-            Text(widget.deskripsi),
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Text("Deskripsi", style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(widget.deskripsi),
+            ),
           ],
         ),
       ),
