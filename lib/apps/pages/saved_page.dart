@@ -2,6 +2,7 @@ import 'package:flutter_apps/apps/models/places_models.dart';
 import 'package:flutter_apps/apps/models/saved_destinations.dart';
 import 'package:flutter_apps/apps/pages/detail_page.dart';
 import 'package:flutter_apps/apps/themes/colors.dart';
+import 'package:flutter_apps/apps/widgets/animated_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SavedPages extends StatelessWidget {
@@ -10,7 +11,12 @@ class SavedPages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tersimpan')),
+      backgroundColor: const Color(0xFFF4F7F9),
+      appBar: AppBar(
+        title: const Text('Tersimpan', style: TextStyle(fontWeight: FontWeight.w800)),
+        backgroundColor: const Color(0xFFF4F7F9),
+        surfaceTintColor: Colors.transparent,
+      ),
       body: ValueListenableBuilder<Set<int>>(
         valueListenable: savedIds,
         builder: (context, ids, _) {
@@ -39,39 +45,62 @@ class SavedPages extends StatelessWidget {
             itemCount: saved.length,
             itemBuilder: (context, index) {
               final d = saved[index];
-              return Card(
-                margin: const EdgeInsets.only(bottom: 12),
-                child: ListTile(
-                  contentPadding: const EdgeInsets.all(8),
-                  leading: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.network(
-                      d.image,
-                      width: 64,
-                      height: 64,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stack) => Image.asset(
-                        'assets/images/Gunung.jpeg',
-                        width: 64,
-                        height: 64,
-                        fit: BoxFit.cover,
-                      ),
+              return FadeSlideIn(
+                key: ValueKey(d.id),
+                delay: Duration(milliseconds: 80 * index),
+                child: Pressable(
+                  onTap: () => openDestination(context, d, 'saved-${d.id}'),
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: 14),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: .08),
+                          blurRadius: 16,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
                     ),
-                  ),
-                  title: Text(d.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-                  subtitle: Text('${d.location} • ★ ${d.rating.toStringAsFixed(1)}'),
-                  trailing: SaveButton(id: d.id),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => DetailPages(
-                        id: d.id,
-                        name: d.name,
-                        location: d.location,
-                        rating: d.rating.toStringAsFixed(1),
-                        images: d.image,
-                        deskripsi: d.description,
-                      ),
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: SizedBox(
+                            width: 88,
+                            height: 88,
+                            child: Hero(
+                              tag: 'saved-${d.id}',
+                              child: DestinationImage(url: d.image),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(d.name,
+                                  style: const TextStyle(
+                                      fontSize: 17, fontWeight: FontWeight.w800)),
+                              const SizedBox(height: 4),
+                              Text(d.location, style: TextStyle(color: kGrey)),
+                              const SizedBox(height: 6),
+                              Row(
+                                children: [
+                                  const Icon(Icons.star_rounded, size: 16, color: Colors.amber),
+                                  const SizedBox(width: 4),
+                                  Text(d.rating.toStringAsFixed(1),
+                                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        SaveButton(id: d.id),
+                      ],
                     ),
                   ),
                 ),
