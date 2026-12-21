@@ -19,6 +19,45 @@ const Map<String, Map<int, int>> _baseFares = {
   'UPG': {1: 1500000, 2: 1500000, 3: 2300000, 4: 1800000, 5: 2700000, 6: 1500000},
 };
 
+/// Wilayah tujuan untuk destinasi yang belum punya tarif khusus per kota asal.
+const Map<int, String> _destRegion = {
+  7: 'jawa',
+  8: 'jawa',
+  9: 'sulawesi',
+  10: 'jawa',
+  11: 'kalimantan',
+  12: 'balinusra',
+  13: 'malukupapua',
+  14: 'jawa',
+  15: 'kalimantan',
+  16: 'balinusra',
+  17: 'balinusra',
+  18: 'sulawesi',
+  19: 'jawa',
+  20: 'balinusra',
+  21: 'malukupapua',
+  22: 'sumatera',
+  23: 'jawa',
+  24: 'sumatera',
+  25: 'sulawesi',
+};
+
+/// Wilayah kota asal.
+const Map<String, String> _originRegion = {
+  'CGK': 'jawa',
+  'BDO': 'jawa',
+  'SUB': 'jawa',
+  'KNO': 'sumatera',
+  'UPG': 'sulawesi',
+};
+
+/// Estimasi tarif per orang menurut wilayah asal -> wilayah tujuan.
+const Map<String, Map<String, int>> _regionFares = {
+  'jawa': {'jawa': 800000, 'sumatera': 1500000, 'balinusra': 1300000, 'kalimantan': 1600000, 'sulawesi': 2000000, 'malukupapua': 3000000},
+  'sumatera': {'jawa': 1400000, 'sumatera': 800000, 'balinusra': 2100000, 'kalimantan': 2300000, 'sulawesi': 3000000, 'malukupapua': 4000000},
+  'sulawesi': {'jawa': 1500000, 'sumatera': 2800000, 'balinusra': 1500000, 'kalimantan': 1800000, 'sulawesi': 1200000, 'malukupapua': 2300000},
+};
+
 class FlightSlot {
   final String label;
   final String time;
@@ -41,7 +80,9 @@ int fareFor({
   required FlightSlot slot,
   required bool business,
 }) {
-  final base = _baseFares[originCode]?[destination.id] ?? 1500000;
+  final base = _baseFares[originCode]?[destination.id] ??
+      _regionFares[_originRegion[originCode]]?[_destRegion[destination.id]] ??
+      1500000;
   final raw = base * slot.factor * (business ? businessFactor : 1);
   return (raw / 1000).round() * 1000;
 }

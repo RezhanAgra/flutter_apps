@@ -26,7 +26,7 @@ class _HomePagesState extends State<HomePages> {
 
   List<Destination> get _featured {
     final sorted = [...destinations]..sort((a, b) => b.rating.compareTo(a.rating));
-    return sorted;
+    return sorted.take(8).toList();
   }
 
   List<Destination> get _filtered {
